@@ -1,0 +1,215 @@
+.top-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 15px 50px;
+  display: flex;
+  justify-content: flex-end;
+  background: transparent;
+  z-index: 10;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+/* Nav düzenleme */
+.top-menu nav {
+  display: flex;
+  justify-content: flex-end; /* menü sağda kalsın */
+  padding-right: 50px;       /* sağ kenardan boşluk ekle */
+} 
+.top-menu .menu-item {
+  margin-left: 30px;
+  text-decoration: none;
+  color: #ffffff;
+  font-weight: 500;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, color 2s ease;
+  cursor: pointer;
+}
+
+.top-menu .menu-item:hover {
+  opacity: 1;
+  color: #ffffff;
+  font-size: 25px;
+}
+
+/* --- Buradan sonra body ve section stillerine geçebilirsin --- */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #fefefe;
+  color: #0f0b08;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+/* Genel ayarlar */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #fefefe;
+  color: #0f0b08;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* Section ayarları */
+.section {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 0 20px;
+}
+
+/* Hero section */
+.hero {
+  background: #111;
+  color: white;
+  position: relative; /* 🔥 EKLEDİK */
+}
+#bir {
+ /* resim yolunu doğru yaz */
+ background-image: url('../images/giris.jpeg'); 
+
+  background-size: cover;       /* div’i kaplasın */
+  background-position: center;  /* ortalasın */
+  background-repeat: no-repeat; /* tekrar etmesin */
+}
+.hero-logo {
+  position: absolute;
+  top: 80px;            /* yazının üstünde durması için */
+  left: 50%;
+  width: 220px;         /* boyut (istersen değiştirirsin) */
+
+  opacity: 0;
+  transform: translate(-50%, -150%);
+  transition: all 2.5s ease;
+
+  z-index: 2;
+}
+
+.hero-logo.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* Animasyon başlangıcı */
+.hidden {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 1.0s ease;
+}
+
+/* Animasyon aktif */
+.show {
+  opacity: 1;
+  transform: translateY(0) scale(1.05);
+}
+
+/* Resimler */
+img {
+  width: 400px;
+  border-radius: 20px;
+  margin-top: 20px;
+  transition: transform 1s ease;
+}
+
+img:hover {
+  transform: scale(1.08);
+}
+
+/* Başlıklar */
+h1 {
+  margin: 0;
+  font-weight: 600;
+font-family:'Libre Baskerville';
+}
+h2 {
+   margin: 0;
+  font-weight: 600;
+}
+p {
+  font-size: 18px;
+  margin-top: 10px;
+  max-width: 600px;
+  font-family:'Libre Baskerville';
+
+
+}
+/* Resim animasyonu: aşağıdan yukarı + büyüme */
+#proje1 .slide-left-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75vw;          /* ekranın %75’i */
+  height: auto;         
+  max-height: 100%;     /* section yüksekliğini aşmaz */
+  object-fit: contain;   /* resim tam görünür, kırpılmaz */
+  opacity: 0;
+  transform: translateY(-100%); /* üstten düşme */
+  transition: all 2s ease;
+  z-index: 1;
+  border-radius: 0;     
+}
+
+#proje1 .slide-left-img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+#proje2 .slide-right-img {
+  position: absolute;
+  top: 0;
+  right: 0;             /* sağdan başlasın */
+  width: 75vw;          /* ekranın %75’i */
+  height: auto;
+  max-height: 100%;
+  object-fit: contain;   /* resim tam görünür */
+  opacity: 0;
+  transform: translateY(-100%); /* üstten düşme */
+  transition: all 2s ease;
+  z-index: 1;
+  border-radius: 0;
+}
+
+#proje2 .slide-right-img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+#proje3 .slide-left-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 75vw;          /* ekranın %75’i */
+  height: auto;         
+  max-height: 100%;     /* section yüksekliğini aşmaz */
+  object-fit: contain;   /* resim tam görünür, kırpılmaz */
+  opacity: 0;
+  transform: translateY(-100%); /* üstten düşme */
+  transition: all 2s ease;
+  z-index: 1;
+  border-radius: 0;     /* köşeler düz */
+}
+
+#proje3 .slide-left-img.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+#proje1 .content {
+  position: relative;
+  z-index: 2;
+  margin-left: 77vw;  /* resmin sağında */
+  max-width: 20vw;
+}
+
+#proje2 .content {
+  position: relative;
+  z-index: 2;
+  margin-right: 77vw; /* resmin solunda */
+  max-width: 20vw;
+}
+#proje3 .content {
+  position: relative;
+  z-index: 2;
+  margin-left: 77vw;  /* resmin sağında */
+  max-width: 20vw;
+}
